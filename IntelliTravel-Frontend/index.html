@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliTravel - Platformă de recomandări turistice personalizate prin inteligență artificială. Descoperă pachete de vacanță adaptate profilului tău.">
+    <title>IntelliTravel - Descoperă Lumea cu AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">Intelli<span class="highlight">Travel</span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="nav-link active" data-section="home">Acasă</a></li>
+                <li><a href="pages/packages.html" class="nav-link">Pachete</a></li>
+                <li><a href="#how-it-works" class="nav-link">Cum funcționează</a></li>
+                <li><a href="#pricing" class="nav-link">Abonamente</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn-login" id="btn-open-login">Autentificare</a>
+                <a href="#" class="btn-primary" id="btn-open-register">Înregistrare</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ Powered by AI</div>
+            <h1 class="hero-title">Găsește destinația perfectă,<br>fără efort.</h1>
+            <p class="hero-subtitle">Descoperă pachete turistice personalizate prin AI, adaptate stilului și personalității tale.</p>
+            <div class="search-container">
+                <div class="search-tabs">
+                    <button class="tab active" id="tab-standard">Căutare Standard</button>
+                    <button class="tab" id="tab-ai">✦ Căutare AI</button>
+                </div>
+                <div class="search-box" id="search-standard">
+                    <div class="search-field">
+                        <label>Unde vrei să mergi?</label>
+                        <input type="text" placeholder="Ex: Maldive, Paris..." id="search-dest">
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field">
+                        <label>Când?</label>
+                        <input type="text" placeholder="Selectează perioada" id="search-date">
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field">
+                        <label>Buget max. (€)</label>
+                        <input type="number" placeholder="Ex: 1500" id="search-budget">
+                    </div>
+                    <button class="btn-search" onclick="window.location.href='pages/packages.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Caută
+                    </button>
+                </div>
+                <div class="search-box hidden" id="search-ai">
+                    <div class="search-field ai-field">
+                        <label>Descrie vacanța visurilor tale</label>
+                        <input type="text" placeholder="Ex: Vreau o vacanță relaxantă la plajă, cu familie, buget mediu..." id="search-ai-input">
+                    </div>
+                    <button class="btn-search ai-search-btn" id="btn-ai-search">
+                        ✦ Recomandă-mi
+                    </button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><span class="stat-num">12,000+</span><span class="stat-label">Utilizatori fericiți</span></div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat"><span class="stat-num">500+</span><span class="stat-label">Pachete disponibile</span></div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat"><span class="stat-num">98%</span><span class="stat-label">Satisfacție client</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Packages -->
+    <section class="featured-packages">
+        <div class="section-header">
+            <div class="section-tag">TOP OFERTE</div>
+            <h2>Recomandări de Top</h2>
+            <p>Cele mai bune oferte de la agențiile partenere</p>
+        </div>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="card-image-container">
+                    <img src="assets/paris_package_1776921612653.png" alt="Paris" class="card-image">
+                    <div class="ai-match-badge">98% AI Match</div>
+                    <div class="card-type-badge">City Break</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="destination">📍 Paris, Franța</span>
+                        <span class="agency">EuroTours</span>
+                    </div>
+                    <h3 class="card-title">City Break Romantic în Orașul Luminilor</h3>
+                    <div class="card-features">
+                        <span class="feature-tag">✈ Zbor inclus</span>
+                        <span class="feature-tag">🏨 Hotel 4★</span>
+                        <span class="feature-tag">🍽 Mic dejun</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-box">
+                            <span class="price">€450</span>
+                            <span class="duration">/ 3 Nopți</span>
+                        </div>
+                        <button class="btn-outline" onclick="window.location.href='pages/packages.html'">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+            <div class="package-card">
+                <div class="card-image-container">
+                    <img src="assets/tokyo_package_1776921627885.png" alt="Tokyo" class="card-image">
+                    <div class="ai-match-badge">94% AI Match</div>
+                    <div class="card-type-badge">Aventură</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="destination">📍 Tokyo, Japonia</span>
+                        <span class="agency">AsiaExplore</span>
+                    </div>
+                    <h3 class="card-title">Aventura Cyberpunk și Tradiție Niponă</h3>
+                    <div class="card-features">
+                        <span class="feature-tag">✈ Zbor inclus</span>
+                        <span class="feature-tag">🏨 Hotel 5★</span>
+                        <span class="feature-tag">🗺 Ghid local</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-box">
+                            <span class="price">€1850</span>
+                            <span class="duration">/ 10 Nopți</span>
+                        </div>
+                        <button class="btn-outline" onclick="window.location.href='pages/packages.html'">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+            <div class="package-card">
+                <div class="card-image-container">
+                    <img src="assets/maldives_package_1776921644123.png" alt="Maldive" class="card-image">
+                    <div class="ai-match-badge">91% AI Match</div>
+                    <div class="card-type-badge">Relaxare</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="destination">📍 Male, Maldive</span>
+                        <span class="agency">LuxuryEscapes</span>
+                    </div>
+                    <h3 class="card-title">Relaxare Totală în Bungalow-uri pe Apă</h3>
+                    <div class="card-features">
+                        <span class="feature-tag">✈ Zbor inclus</span>
+                        <span class="feature-tag">🏝 Bungalow Apă</span>
+                        <span class="feature-tag">🍽 All Inclusive</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-box">
+                            <span class="price">€2400</span>
+                            <span class="duration">/ 7 Nopți</span>
+                        </div>
+                        <button class="btn-outline" onclick="window.location.href='pages/packages.html'">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-cta">
+            <a href="pages/packages.html" class="btn-primary btn-large">Vezi toate pachetele →</a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="hiw-container">
+            <div class="section-header light">
+                <div class="section-tag">PROCES SIMPLU</div>
+                <h2>Cum funcționează IntelliTravel?</h2>
+                <p>3 pași simpli pentru vacanța perfectă</p>
+            </div>
+            <div class="hiw-steps">
+                <div class="hiw-step">
+                    <div class="hiw-step-number">01</div>
+                    <div class="hiw-icon">💬</div>
+                    <h3>Povestești cu AI-ul</h3>
+                    <p>Descrii prin chat stilul tău de viață, preferințele și bugetul. AI-ul construiește profilul tău psihografic.</p>
+                </div>
+                <div class="hiw-connector">→</div>
+                <div class="hiw-step">
+                    <div class="hiw-step-number">02</div>
+                    <div class="hiw-icon">🧠</div>
+                    <h3>AI analizează</h3>
+                    <p>Modelul AI corelează profilul tău cu sute de pachete turistice din baza noastră de date.</p>
+                </div>
+                <div class="hiw-connector">→</div>
+                <div class="hiw-step">
+                    <div class="hiw-step-number">03</div>
+                    <div class="hiw-icon">✨</div>
+                    <h3>Primești recomandări</h3>
+                    <p>Obții o selecție personalizată de pachete cu scor de compatibilitate, direct din ofertele agențiilor partenere.</p>
+                </div>
+            </div>
+            <div class="hiw-cta">
+                <button class="btn-primary btn-large" id="btn-start-chat">Încearcă gratuit →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="features-container">
+            <div class="section-header">
+                <div class="section-tag">DE CE NOI</div>
+                <h2>De ce IntelliTravel?</h2>
+                <p>Tehnologie modernă pentru experiențe de neuitat</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Psihografic</h3>
+                    <p>Analizăm personalitatea ta, nu doar bugetul. Recomandările se potrivesc stilului tău de viață.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Securitate Maximă</h3>
+                    <p>Date criptate cu TLS 1.3 și TDE. Autentificare JWT și control RBAC pentru protecție completă.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Răspuns Instant</h3>
+                    <p>Răspuns AI în sub 3 secunde. Arhitectură optimizată cu caching Redis pentru viteză maximă.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Agenții Acreditate</h3>
+                    <p>Numai agenții verificate și acreditate. Fiecare ofertă este validată de echipa noastră.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Plăți Sigure</h3>
+                    <p>Procesare plăți prin Stripe cu conformitate PCI-DSS. Facturare electronică conformă eIDAS.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>500+ Destinații</h3>
+                    <p>Acoperire globală cu pachete pentru toate tipurile de călători, de la budget la luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-container">
+            <div class="section-header">
+                <div class="section-tag">ABONAMENTE</div>
+                <h2>Alege planul potrivit</h2>
+                <p>Acces la recomandări AI, adaptat nevoilor tale</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Guest</div>
+                    <div class="plan-price"><span class="price-amount">Gratuit</span></div>
+                    <ul class="plan-features">
+                        <li class="feat-ok">✓ 5 interacțiuni AI / lună</li>
+                        <li class="feat-ok">✓ Vizualizare pachete publice</li>
+                        <li class="feat-no">✗ Recomandări personalizate</li>
+                        <li class="feat-no">✗ Istoric conversații</li>
+                        <li class="feat-no">✗ Rezervare directă</li>
+                    </ul>
+                    <button class="btn-plan" id="btn-plan-guest">Începe gratuit</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Basic</div>
+                    <div class="plan-price"><span class="price-amount">€9</span><span class="price-period">/lună</span></div>
+                    <ul class="plan-features">
+                        <li class="feat-ok">✓ 50 interacțiuni AI / lună</li>
+                        <li class="feat-ok">✓ Recomandări personalizate</li>
+                        <li class="feat-ok">✓ Istoric conversații (30 zile)</li>
+                        <li class="feat-ok">✓ Rezervare directă</li>
+                        <li class="feat-no">✗ Oferte exclusive</li>
+                    </ul>
+                    <button class="btn-plan" id="btn-plan-basic">Alege Basic</button>
+                </div>
+                <div class="pricing-card featured-plan">
+                    <div class="plan-badge">POPULAR</div>
+                    <div class="plan-name">Premium</div>
+                    <div class="plan-price"><span class="price-amount">€24</span><span class="price-period">/lună</span></div>
+                    <ul class="plan-features">
+                        <li class="feat-ok">✓ Interacțiuni AI nelimitate</li>
+                        <li class="feat-ok">✓ Recomandări prioritare</li>
+                        <li class="feat-ok">✓ Istoric conversații nelimitat</li>
+                        <li class="feat-ok">✓ Oferte exclusive Premium</li>
+                        <li class="feat-ok">✓ Suport prioritar 24/7</li>
+                    </ul>
+                    <button class="btn-plan btn-plan-featured" id="btn-plan-premium">Alege Premium</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Agenție</div>
+                    <div class="plan-price"><span class="price-amount">€99</span><span class="price-period">/lună</span></div>
+                    <ul class="plan-features">
+                        <li class="feat-ok">✓ Dashboard agenție complet</li>
+                        <li class="feat-ok">✓ Publicare pachete nelimitată</li>
+                        <li class="feat-ok">✓ Statistici și analytics</li>
+                        <li class="feat-ok">✓ Facturare electronică eIDAS</li>
+                        <li class="feat-ok">✓ Manager de cont dedicat</li>
+                    </ul>
+                    <button class="btn-plan" id="btn-plan-agency">Contactează-ne</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text footer-logo">Intelli<span class="highlight">Travel</span></span>
+                <p>Platformă de recomandări turistice personalizate prin inteligență artificială.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Facebook">f</a>
+                    <a href="#" class="social-link" aria-label="Instagram">in</a>
+                    <a href="#" class="social-link" aria-label="Twitter">X</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Platformă</h4>
+                <ul>
+                    <li><a href="pages/packages.html">Pachete turistice</a></li>
+                    <li><a href="#how-it-works">Cum funcționează</a></li>
+                    <li><a href="#pricing">Abonamente</a></li>
+                    <li><a href="#">Agenții partenere</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Cont</h4>
+                <ul>
+                    <li><a href="#" id="footer-login">Autentificare</a></li>
+                    <li><a href="#" id="footer-register">Înregistrare</a></li>
+                    <li><a href="pages/dashboard-client.html">Dashboard Client</a></li>
+                    <li><a href="pages/dashboard-agency.html">Dashboard Agenție</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Termeni și condiții</a></li>
+                    <li><a href="#">Politica GDPR</a></li>
+                    <li><a href="#">Politica de cookies</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 IntelliTravel. Toate drepturile rezervate.</p>
+            <p>Securizat cu TLS 1.3 · GDPR Compliant</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-box" id="auth-modal-box">
+            <button class="modal-close" id="modal-close">✕</button>
+            <!-- Login Form -->
+            <div id="form-login" class="auth-form">
+                <div class="auth-logo">Intelli<span class="highlight">Travel</span></div>
+                <h2>Bun venit înapoi</h2>
+                <p class="auth-subtitle">Autentifică-te pentru a accesa recomandările tale</p>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="email@exemplu.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Parolă</label>
+                    <input type="password" id="login-pass" placeholder="••••••••">
+                </div>
+                <button class="btn-auth" id="btn-do-login">Autentifică-te</button>
+                <p class="auth-switch">Nu ai cont? <a href="#" id="go-register">Înregistrează-te</a></p>
+            </div>
+            <!-- Register Form -->
+            <div id="form-register" class="auth-form hidden">
+                <div class="auth-logo">Intelli<span class="highlight">Travel</span></div>
+                <h2>Creează cont nou</h2>
+                <p class="auth-subtitle">Alătură-te miilor de călători inteligenți</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-name">Nume complet</label>
+                        <input type="text" id="reg-name" placeholder="Ion Popescu">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Telefon</label>
+                        <input type="tel" id="reg-phone" placeholder="+40 7xx xxx xxx">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="email@exemplu.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-pass">Parolă</label>
+                    <input type="password" id="reg-pass" placeholder="Minim 8 caractere">
+                </div>
+                <div class="form-group">
+                    <label for="reg-type">Tip cont</label>
+                    <select id="reg-type">
+                        <option value="client">Client - Turist</option>
+                        <option value="agency">Agenție de turism</option>
+                    </select>
+                </div>
+                <button class="btn-auth" id="btn-do-register">Creează cont</button>
+                <p class="auth-switch">Ai deja cont? <a href="#" id="go-login">Autentifică-te</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating AI Widget -->
+    <div class="ai-widget-container" id="ai-widget">
+        <div class="ai-widget-pulse"></div>
+        <button class="ai-widget-button" id="ai-button" title="Chat cu AI">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </button>
+        <div class="ai-chat-window" id="ai-window">
+            <div class="ai-chat-header">
+                <div class="ai-header-info">
+                    <div class="ai-avatar">AI</div>
+                    <div>
+                        <h4>IntelliTravel AI</h4>
+                        <span class="ai-status">● Online</span>
+                    </div>
+                </div>
+                <button id="close-ai" class="ai-close-btn">✕</button>
+            </div>
+            <div class="ai-chat-body" id="ai-chat-body">
+                <div class="ai-message">
+                    <div class="ai-msg-avatar">AI</div>
+                    <div class="ai-msg-bubble">Salut! Sunt asistentul tău de călătorie 🌍 Spune-mi ce fel de vacanță cauți și îți voi recomanda cele mai bune pachete.</div>
+                </div>
+            </div>
+            <div class="ai-typing" id="ai-typing" style="display:none">
+                <div class="ai-msg-avatar">AI</div>
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" placeholder="Scrie un mesaj..." id="ai-input">
+                <button id="ai-send-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

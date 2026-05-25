@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliTravel - Dashboard Client. Recomandări AI personalizate și gestionarea contului tău.">
+    <title>Dashboard Client — IntelliTravel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <a href="../index.html"><span class="logo-text">Intelli<span class="highlight">Travel</span></span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" data-section="chat" id="nav-chat">
+                <span class="sidebar-icon">💬</span> Chat AI
+            </a>
+            <a href="#" class="sidebar-link" data-section="recommendations" id="nav-recs">
+                <span class="sidebar-icon">✨</span> Recomandările mele
+            </a>
+            <a href="#" class="sidebar-link" data-section="history" id="nav-history">
+                <span class="sidebar-icon">🕒</span> Istoric conversații
+            </a>
+            <a href="#" class="sidebar-link" data-section="profile" id="nav-profile">
+                <span class="sidebar-icon">👤</span> Profilul meu
+            </a>
+            <a href="#" class="sidebar-link" data-section="subscription" id="nav-sub">
+                <span class="sidebar-icon">💳</span> Abonament
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user-info">
+                <div class="sidebar-avatar">IP</div>
+                <div>
+                    <div class="sidebar-user-name">Ion Popescu</div>
+                    <div class="sidebar-user-plan">Plan Premium</div>
+                </div>
+            </div>
+            <a href="../index.html" class="sidebar-logout">Deconectare</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top bar -->
+        <header class="dashboard-topbar">
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <span></span><span></span><span></span>
+            </button>
+            <h2 class="topbar-title" id="topbar-title">Chat AI</h2>
+            <div class="topbar-actions">
+                <a href="packages.html" class="btn-outline topbar-btn">Explorează pachete</a>
+                <div class="topbar-avatar" id="topbar-avatar">IP</div>
+            </div>
+        </header>
+
+        <!-- SECTION: Chat AI -->
+        <section class="dash-section active" id="section-chat">
+            <div class="chat-fullpage">
+                <div class="chat-fullpage-header">
+                    <div class="chat-ai-info">
+                        <div class="chat-ai-avatar">✦</div>
+                        <div>
+                            <h3>IntelliTravel AI</h3>
+                            <span class="ai-status">● Online — răspunde în &lt;3 secunde</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <button class="btn-outline" id="btn-api-key" title="Configurează cheia Gemini API">🔑 Cheie API</button>
+                        <button class="btn-outline" id="btn-new-chat">+ Conversație nouă</button>
+                    </div>
+                </div>
+                <div class="chat-fullpage-body" id="chat-full-body">
+                    <div class="chat-welcome">
+                        <div class="chat-welcome-icon">🌍</div>
+                        <h3>Bun venit, Ion!</h3>
+                        <p>Sunt asistentul tău de călătorie AI. Povestește-mi despre stilul tău de viață și preferințe — voi construi profilul tău psihografic și îți voi recomanda pachetele perfecte.</p>
+                        <div class="chat-suggestions">
+                            <button class="suggestion-chip" data-msg="Vreau o vacanță relaxantă la plajă cu familie">🌴 Relaxare la plajă cu familia</button>
+                            <button class="suggestion-chip" data-msg="Caut aventuri și activități extreme în natură">🧗 Aventuri în natură</button>
+                            <button class="suggestion-chip" data-msg="Vreau să explorez cultura și istoria unui oraș european">🎭 City break cultural</button>
+                            <button class="suggestion-chip" data-msg="Caut o escapadă romantică de lux pentru 2 persoane">💎 Escapadă romantică luxury</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-fullpage-input">
+                    <input type="text" id="chat-full-input" placeholder="Descrie-mi ce fel de vacanță cauți...">
+                    <button id="chat-full-send">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Recomandări -->
+        <section class="dash-section" id="section-recommendations">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Recomandările mele</h2>
+                    <p>Selectate de AI în funcție de profilul tău psihografic</p>
+                </div>
+                <div class="rec-profile-banner">
+                    <div class="rec-profile-icon">🧠</div>
+                    <div class="rec-profile-text">
+                        <strong>Profilul tău: Explorator Aventuros</strong>
+                        <span>Preferi destinații exotice, activități dinamice și experiențe autentice. Buget mediu-ridicat.</span>
+                    </div>
+                    <button class="btn-outline" onclick="document.querySelector('[data-section=chat]').click()">Reîntroabă AI-ul</button>
+                </div>
+                <div class="packages-grid" id="recs-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: Istoric -->
+        <section class="dash-section" id="section-history">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Istoricul conversațiilor</h2>
+                    <p>Toate sesiunile tale anterioare cu IntelliTravel AI</p>
+                </div>
+                <div class="history-list" id="history-list"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: Profil -->
+        <section class="dash-section" id="section-profile">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Profilul meu</h2>
+                    <p>Gestionează datele tale personale</p>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar-big">IP</div>
+                    <div class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group"><label>Nume complet</label><input type="text" value="Ion Popescu" id="prof-name"></div>
+                            <div class="form-group"><label>Email</label><input type="email" value="ion.popescu@email.com" id="prof-email"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Telefon</label><input type="tel" value="+40 712 345 678" id="prof-phone"></div>
+                            <div class="form-group"><label>Limbă preferată</label>
+                                <select id="prof-lang"><option>Română</option><option>English</option><option>Français</option></select>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>Preferințe călătorie</label><textarea id="prof-prefs" rows="3" placeholder="Ex: prefer hoteluri boutique, evit destinații aglomerate..."></textarea></div>
+                        <button class="btn-auth" id="btn-save-profile">Salvează modificările</button>
+                        <div class="save-success" id="save-success" style="display:none">✓ Profilul a fost salvat!</div>
+                    </div>
+                </div>
+                <div class="security-card">
+                    <h3>Securitate cont</h3>
+                    <div class="security-row">
+                        <div>
+                            <strong>Parolă</strong>
+                            <span>Ultima modificare: acum 3 luni</span>
+                        </div>
+                        <button class="btn-outline">Schimbă parola</button>
+                    </div>
+                    <div class="security-row">
+                        <div>
+                            <strong>Autentificare în doi pași</strong>
+                            <span>Neactivat</span>
+                        </div>
+                        <button class="btn-outline">Activează</button>
+                    </div>
+                    <div class="security-row">
+                        <div>
+                            <strong>Date GDPR</strong>
+                            <span>Datele tale sunt protejate conform GDPR</span>
+                        </div>
+                        <button class="btn-outline">Descarcă datele</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Abonament -->
+        <section class="dash-section" id="section-subscription">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Abonamentul meu</h2>
+                    <p>Gestionează planul și plățile</p>
+                </div>
+                <div class="current-plan-card">
+                    <div class="current-plan-badge">PLAN ACTIV</div>
+                    <div class="current-plan-name">Premium</div>
+                    <div class="current-plan-price">€24 <span>/lună</span></div>
+                    <div class="current-plan-renewal">Reînnoire automată: 15 Iunie 2025</div>
+                    <ul class="plan-features">
+                        <li class="feat-ok">✓ Interacțiuni AI nelimitate</li>
+                        <li class="feat-ok">✓ Recomandări prioritare</li>
+                        <li class="feat-ok">✓ Istoric conversații nelimitat</li>
+                        <li class="feat-ok">✓ Oferte exclusive Premium</li>
+                        <li class="feat-ok">✓ Suport prioritar 24/7</li>
+                    </ul>
+                    <button class="btn-outline" id="btn-cancel-plan">Anulează abonamentul</button>
+                </div>
+                <div class="upgrade-section">
+                    <h3>Dorești să schimbi planul?</h3>
+                    <div class="pricing-grid upgrade-grid" id="upgrade-grid"></div>
+                </div>
+                <div class="billing-section">
+                    <h3>Istoricul plăților</h3>
+                    <div class="billing-table">
+                        <div class="billing-row billing-row-head">
+                            <span>Data</span><span>Descriere</span><span>Sumă</span><span>Status</span>
+                        </div>
+                        <div class="billing-row">
+                            <span>15 Mai 2025</span><span>Plan Premium — Mai 2025</span><span>€24.00</span><span class="status-paid">Plătit</span>
+                        </div>
+                        <div class="billing-row">
+                            <span>15 Apr 2025</span><span>Plan Premium — Apr 2025</span><span>€24.00</span><span class="status-paid">Plătit</span>
+                        </div>
+                        <div class="billing-row">
+                            <span>15 Mar 2025</span><span>Plan Premium — Mar 2025</span><span>€24.00</span><span class="status-paid">Plătit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="dashboard-client.js"></script>
+</body>
+</html>

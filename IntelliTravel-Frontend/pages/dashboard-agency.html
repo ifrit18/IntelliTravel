@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliTravel - Dashboard Agenție. Gestionează pachetele turistice și statisticile tale.">
+    <title>Dashboard Agenție — IntelliTravel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <a href="../index.html"><span class="logo-text">Intelli<span class="highlight">Travel</span></span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" data-section="overview" id="nav-overview">
+                <span class="sidebar-icon">📊</span> Prezentare generală
+            </a>
+            <a href="#" class="sidebar-link" data-section="packages" id="nav-packages">
+                <span class="sidebar-icon">🗂</span> Pachetele mele
+            </a>
+            <a href="#" class="sidebar-link" data-section="add-package" id="nav-add">
+                <span class="sidebar-icon">➕</span> Adaugă pachet
+            </a>
+            <a href="#" class="sidebar-link" data-section="agency-profile" id="nav-ag-profile">
+                <span class="sidebar-icon">🏢</span> Profil agenție
+            </a>
+            <a href="#" class="sidebar-link" data-section="billing" id="nav-billing">
+                <span class="sidebar-icon">💳</span> Facturare
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user-info">
+                <div class="sidebar-avatar agency-av">ET</div>
+                <div>
+                    <div class="sidebar-user-name">EuroTours SRL</div>
+                    <div class="sidebar-user-plan">Plan Agenție · Acreditat ✓</div>
+                </div>
+            </div>
+            <a href="../index.html" class="sidebar-logout">Deconectare</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <button class="sidebar-toggle" id="sidebar-toggle"><span></span><span></span><span></span></button>
+            <h2 class="topbar-title" id="topbar-title">Prezentare generală</h2>
+            <div class="topbar-actions">
+                <a href="packages.html" class="btn-outline topbar-btn">Vezi platforma</a>
+                <div class="topbar-avatar agency-av" id="topbar-avatar">ET</div>
+            </div>
+        </header>
+
+        <!-- SECTION: Overview -->
+        <section class="dash-section active" id="section-overview">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Bun venit, EuroTours! 👋</h2>
+                    <p>Rezumatul activității din această lună</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🗂</div>
+                        <div class="stat-card-value">12</div>
+                        <div class="stat-card-label">Pachete active</div>
+                        <div class="stat-card-trend up">↑ +2 față de luna trecută</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">👁</div>
+                        <div class="stat-card-value">3,841</div>
+                        <div class="stat-card-label">Vizualizări totale</div>
+                        <div class="stat-card-trend up">↑ +18% față de luna trecută</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🤖</div>
+                        <div class="stat-card-value">247</div>
+                        <div class="stat-card-label">Recomandări AI generate</div>
+                        <div class="stat-card-trend up">↑ +34% față de luna trecută</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">💰</div>
+                        <div class="stat-card-value">€48,200</div>
+                        <div class="stat-card-label">Venituri estimate</div>
+                        <div class="stat-card-trend up">↑ +12% față de luna trecută</div>
+                    </div>
+                </div>
+
+                <div class="overview-bottom">
+                    <div class="top-packages-card">
+                        <h3>Top pachete după vizualizări</h3>
+                        <div class="top-pkg-list" id="top-pkg-list"></div>
+                    </div>
+                    <div class="quick-actions-card">
+                        <h3>Acțiuni rapide</h3>
+                        <button class="quick-action-btn" onclick="document.querySelector('[data-section=add-package]').click()">
+                            <span>➕</span> Adaugă pachet nou
+                        </button>
+                        <button class="quick-action-btn" onclick="document.querySelector('[data-section=packages]').click()">
+                            <span>✏️</span> Editează pachete existente
+                        </button>
+                        <button class="quick-action-btn" onclick="document.querySelector('[data-section=agency-profile]').click()">
+                            <span>🏢</span> Actualizează profilul agenției
+                        </button>
+                        <button class="quick-action-btn" onclick="document.querySelector('[data-section=billing]').click()">
+                            <span>📄</span> Vezi facturi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: My Packages -->
+        <section class="dash-section" id="section-packages">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Pachetele mele</h2>
+                    <button class="btn-primary" onclick="document.querySelector('[data-section=add-package]').click()">+ Adaugă pachet nou</button>
+                </div>
+                <div class="pkg-table-wrap">
+                    <div class="pkg-table-search">
+                        <input type="text" id="pkg-search" placeholder="Caută pachet..." class="filter-input">
+                    </div>
+                    <table class="pkg-table" id="pkg-table">
+                        <thead>
+                            <tr>
+                                <th>Pachet</th>
+                                <th>Destinație</th>
+                                <th>Tip</th>
+                                <th>Preț</th>
+                                <th>Durata</th>
+                                <th>Status</th>
+                                <th>Acțiuni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pkg-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Add Package -->
+        <section class="dash-section" id="section-add-package">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2 id="pkg-form-title">Adaugă pachet nou</h2>
+                    <p>Completează detaliile pachetului pentru a-l publica pe platformă</p>
+                </div>
+                <div class="pkg-form-card">
+                    <input type="hidden" id="edit-pkg-id">
+                    <div class="form-row">
+                        <div class="form-group"><label>Titlu pachet *</label><input type="text" id="pkg-title" placeholder="Ex: City Break Romantic Paris"></div>
+                        <div class="form-group"><label>Destinație *</label><input type="text" id="pkg-dest" placeholder="Ex: Paris, Franța"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tip pachet *</label>
+                            <select id="pkg-type">
+                                <option value="">Selectează tipul</option>
+                                <option value="City Break">City Break</option>
+                                <option value="Relaxare">Relaxare</option>
+                                <option value="Aventură">Aventură</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Luxury">Luxury</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Preț pe persoană (€) *</label><input type="number" id="pkg-price" placeholder="Ex: 850" min="1"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Durata (nopți) *</label><input type="number" id="pkg-nights" placeholder="Ex: 5" min="1"></div>
+                        <div class="form-group">
+                            <label>Nivel abonament necesar</label>
+                            <select id="pkg-sub">
+                                <option value="Guest">Toți utilizatorii</option>
+                                <option value="Basic">Basic și mai sus</option>
+                                <option value="Premium">Numai Premium</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Descriere pachet</label><textarea id="pkg-desc" rows="4" placeholder="Descrieți experiența oferită de acest pachet..."></textarea></div>
+                    <div class="form-group">
+                        <label>Facilități incluse</label>
+                        <div class="facilities-check-grid">
+                            <label class="filter-check"><input type="checkbox" name="facility" value="✈ Zbor inclus"> <span>✈ Zbor inclus</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🏨 Hotel 5★"> <span>🏨 Hotel 5★</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🏨 Hotel 4★"> <span>🏨 Hotel 4★</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🍽 Mic dejun"> <span>🍽 Mic dejun</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🍽 All Inclusive"> <span>🍽 All Inclusive</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🗺 Ghid local"> <span>🗺 Ghid local</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🏝 Bungalow Apă"> <span>🏝 Bungalow Apă</span></label>
+                            <label class="filter-check"><input type="checkbox" name="facility" value="🚗 Transfer inclus"> <span>🚗 Transfer inclus</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>URL imagine (opțional)</label>
+                        <input type="text" id="pkg-img" placeholder="https://... sau lăsați gol pentru imagine default">
+                    </div>
+                    <div class="pkg-form-actions">
+                        <button class="btn-outline" id="btn-cancel-form">Anulează</button>
+                        <button class="btn-auth" id="btn-save-pkg">Publică pachetul</button>
+                    </div>
+                    <div class="save-success" id="pkg-save-success" style="display:none">✓ Pachetul a fost publicat cu succes!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Agency Profile -->
+        <section class="dash-section" id="section-agency-profile">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Profilul Agenției</h2>
+                    <p>Informații despre agenția ta pe platformă</p>
+                </div>
+                <div class="agency-profile-card">
+                    <div class="agency-status-banner">
+                        <span class="agency-status-badge">✓ Acreditat de IntelliTravel</span>
+                        <span class="agency-since">Membru din: Ianuarie 2024</span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Denumire agenție</label><input type="text" value="EuroTours SRL" id="ag-name"></div>
+                        <div class="form-group"><label>CUI (Cod Unic de Înregistrare)</label><input type="text" value="RO12345678" id="ag-cui"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Email contact</label><input type="email" value="contact@eurotours.ro" id="ag-email"></div>
+                        <div class="form-group"><label>Telefon</label><input type="tel" value="+40 21 234 5678" id="ag-phone"></div>
+                    </div>
+                    <div class="form-group"><label>Adresă sediu</label><input type="text" value="Str. Unirii 10, București, România" id="ag-address"></div>
+                    <div class="form-group"><label>Website</label><input type="url" value="https://eurotours.ro" id="ag-website"></div>
+                    <div class="form-group"><label>Descriere agenție</label><textarea rows="4" id="ag-desc">EuroTours este o agenție de turism cu experiență de peste 15 ani, specializată în city break-uri europene și vacanțe de lux. Oferim servicii personalizate și pachete exclusive pentru clienți pretențioși.</textarea></div>
+                    <div class="form-group">
+                        <label>Persoană de contact (Business Representative)</label>
+                        <div class="form-row">
+                            <div class="form-group"><label>Nume</label><input type="text" value="Maria Ionescu" id="ag-rep-name"></div>
+                            <div class="form-group"><label>Email direct</label><input type="email" value="maria.ionescu@eurotours.ro" id="ag-rep-email"></div>
+                        </div>
+                    </div>
+                    <button class="btn-auth" id="btn-save-agency">Salvează profilul</button>
+                    <div class="save-success" id="agency-save-success" style="display:none">✓ Profilul a fost actualizat!</div>
+                </div>
+                <div class="security-card">
+                    <h3>Documente și acreditare</h3>
+                    <div class="security-row">
+                        <div><strong>Licență de turism</strong><span>Nr. LT-2024-0042 · Valabilă până: Dec 2026</span></div>
+                        <button class="btn-outline">Reîncarcă</button>
+                    </div>
+                    <div class="security-row">
+                        <div><strong>Certificat eIDAS</strong><span>Semnătură electronică validă</span></div>
+                        <button class="btn-outline">Vizualizează</button>
+                    </div>
+                    <div class="security-row">
+                        <div><strong>Conformitate GDPR</strong><span>Politica de confidențialitate acceptată</span></div>
+                        <span class="status-paid">✓ Conform</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Billing -->
+        <section class="dash-section" id="section-billing">
+            <div class="dash-content">
+                <div class="dash-section-header">
+                    <h2>Facturare</h2>
+                    <p>Gestionează abonamentul și descarcă facturile</p>
+                </div>
+                <div class="current-plan-card">
+                    <div class="current-plan-badge">PLAN ACTIV</div>
+                    <div class="current-plan-name">Agenție</div>
+                    <div class="current-plan-price">€99 <span>/lună</span></div>
+                    <div class="current-plan-renewal">Reînnoire automată: 1 Iunie 2025</div>
+                    <ul class="plan-features">
+                        <li class="feat-ok">✓ Dashboard agenție complet</li>
+                        <li class="feat-ok">✓ Publicare pachete nelimitată</li>
+                        <li class="feat-ok">✓ Statistici și analytics</li>
+                        <li class="feat-ok">✓ Facturare electronică eIDAS</li>
+                        <li class="feat-ok">✓ Manager de cont dedicat</li>
+                    </ul>
+                </div>
+                <div class="billing-section">
+                    <div class="billing-section-header">
+                        <h3>Facturi emise</h3>
+                        <button class="btn-outline">Descarcă toate</button>
+                    </div>
+                    <div class="billing-table">
+                        <div class="billing-row billing-row-head">
+                            <span>Nr. Factură</span><span>Data</span><span>Perioadă</span><span>Sumă</span><span>Status</span><span></span>
+                        </div>
+                        <div class="billing-row">
+                            <span>IT-2025-0052</span><span>01 Mai 2025</span><span>Mai 2025</span><span>€99.00 + TVA</span><span class="status-paid">Plătit</span><span><button class="btn-dl">↓ PDF</button></span>
+                        </div>
+                        <div class="billing-row">
+                            <span>IT-2025-0038</span><span>01 Apr 2025</span><span>Apr 2025</span><span>€99.00 + TVA</span><span class="status-paid">Plătit</span><span><button class="btn-dl">↓ PDF</button></span>
+                        </div>
+                        <div class="billing-row">
+                            <span>IT-2025-0021</span><span>01 Mar 2025</span><span>Mar 2025</span><span>€99.00 + TVA</span><span class="status-paid">Plătit</span><span><button class="btn-dl">↓ PDF</button></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal-box" style="max-width:400px;text-align:center;">
+            <h3 style="margin-bottom:12px;">Confirmare ștergere</h3>
+            <p style="color:var(--text-muted);margin-bottom:24px;">Ești sigur că vrei să ștergi acest pachet? Acțiunea nu poate fi anulată.</p>
+            <div style="display:flex;gap:12px;justify-content:center;">
+                <button class="btn-outline" id="btn-cancel-delete">Anulează</button>
+                <button class="btn-auth" id="btn-confirm-delete" style="background:var(--accent);max-width:160px;">Șterge</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="dashboard-agency.js"></script>
+</body>
+</html>
